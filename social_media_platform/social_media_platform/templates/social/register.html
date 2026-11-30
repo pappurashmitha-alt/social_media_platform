@@ -1,0 +1,22 @@
+{% extends 'social/auth_base.html' %}
+{% block title %}Sign up{% endblock %}
+{% block auth_content %}
+<h1>Create your account</h1>
+<p class="muted">It takes under a minute.</p>
+<form method="post" class="auth-form" novalidate>
+  {% csrf_token %}
+  {% for error in form.non_field_errors %}<p class="error banner">{{ error }}</p>{% endfor %}
+  <div class="grid-2">
+    {% with field=form.first_name %}{% include 'partials/field.html' %}{% endwith %}
+    {% with field=form.last_name %}{% include 'partials/field.html' %}{% endwith %}
+  </div>
+  {% with field=form.username %}{% include 'partials/field.html' %}{% endwith %}
+  {% with field=form.email %}{% include 'partials/field.html' %}{% endwith %}
+  <div class="grid-2">
+    {% with field=form.password1 %}{% include 'partials/field.html' %}{% endwith %}
+    {% with field=form.password2 %}{% include 'partials/field.html' %}{% endwith %}
+  </div>
+  <button type="submit" class="btn btn-primary btn-lg btn-block">Create account</button>
+</form>
+<p class="auth-switch">Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+{% endblock %}

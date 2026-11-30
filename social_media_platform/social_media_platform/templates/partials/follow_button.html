@@ -1,0 +1,6 @@
+{% if u.id != request.user.id %}
+<form class="follow-form" method="post" action="{% url 'follow_toggle' u.username %}">
+  {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+  {% if u.id in my_following_ids %}<button type="submit" class="btn btn-outline btn-sm is-following" data-follow-btn>Following</button>{% else %}<button type="submit" class="btn btn-primary btn-sm" data-follow-btn>Follow</button>{% endif %}
+</form>
+{% endif %}

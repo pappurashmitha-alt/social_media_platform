@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}People{% endblock %}
+{% block content %}
+<div class="page-head"><h1>People</h1><p class="muted">Follow people to see their posts in your home feed.</p></div>
+<form class="search search-wide" method="get" role="search">
+  {% include 'partials/icon.html' with name='search' size=18 %}
+  <input type="search" name="q" value="{{ q }}" placeholder="Search by name, username or bio" aria-label="Search people">
+</form>
+<section class="card section-card">
+  {% for u in page_obj %}{% include 'partials/user_row.html' with show_bio=True %}{% empty %}
+  <div class="empty"><h2>No one found</h2><p>Check the spelling or try another name.</p></div>
+  {% endfor %}
+</section>
+{% include 'partials/pagination.html' %}
+{% endblock %}

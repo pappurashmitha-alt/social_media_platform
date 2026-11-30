@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load social_tags %}
+{% block title %}Post by {{ post.author.username }}{% endblock %}
+{% block content %}
+<div class="page-head row"><a class="icon-btn" href="javascript:history.back()" aria-label="Go back">{% include 'partials/icon.html' with name='back' %}</a><h1>Post</h1></div>
+{% include 'partials/post_card.html' %}
+<section class="card comments" id="comments">
+  <h2 class="section-title">Comments <span class="muted">({{ comments|length }})</span></h2>
+  <form class="comment-form" method="post" action="{% url 'comment_add' post.pk %}">
+    {% csrf_token %}
+    {% include 'partials/avatar.html' with u=request.user size='sm' %}
+    {{ comment_form.text }}
+    <button class="btn btn-primary btn-sm" type="submit">Comment</button>
+  </form>
+  {% for c in comments %}
+  <div class="comment" id="comment-{{ c.pk }}">
+    <a href="{% url 'profile' c.author.username %}">{% include 'partials/avatar.html' with u=c.author size='sm' %}</a>
+    <div class="comment-body">
+      <div class="comment-head">
+        <a href="{% url 'profile' c.author.username %}"><strong>{{ c.author.profile.display_name }}</strong></a>
+        <span class="handle">@{{ c.author.username }}</span>
+        <span class="time">{{ c.created_at|ago }}</span>
+      </div>
+      <p>{{ c.text|linkify }}</p>
+    </div>
+    {% if c.author_id == request.user.id or post.author_id == request.user.id %}
+    <form method="post" action="{% url 'comment_delete' c.pk %}" data-confirm="Delete this comment?">
+      {% csrf_token %}<button class="icon-btn danger" type="submit" aria-label="Delete comment" title="Delete comment">{% include 'partials/icon.html' with name='trash' size=16 %}</button>
+    </form>
+    {% endif %}
+  </div>
+  {% empty %}
+  <p class="muted empty-line">No comments yet. Start the conversation.</p>
+  {% endfor %}
+</section>
+{% endblock %}

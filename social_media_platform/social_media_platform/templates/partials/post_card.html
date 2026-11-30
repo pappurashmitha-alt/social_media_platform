@@ -1,0 +1,34 @@
+{% load social_tags %}
+<article class="post card" id="post-{{ post.pk }}">
+  <header class="post-head">
+    <a class="post-author" href="{% url 'profile' post.author.username %}">
+      {% include 'partials/avatar.html' with u=post.author size='md' %}
+      <span class="who"><strong>{{ post.author.profile.display_name }}</strong><span class="handle">@{{ post.author.username }}</span></span>
+    </a>
+    <div class="post-meta">
+      <a href="{% url 'post_detail' post.pk %}" class="time" title="{{ post.created_at }}">{{ post.created_at|ago }}</a>
+      {% if post.edited %}<span class="edited">edited</span>{% endif %}
+      {% if post.author_id == request.user.id %}
+      <details class="menu">
+        <summary aria-label="Post options">{% include 'partials/icon.html' with name='more' size=20 %}</summary>
+        <div class="menu-list">
+          <a href="{% url 'post_edit' post.pk %}">{% include 'partials/icon.html' with name='edit' size=16 %} Edit post</a>
+          <a href="{% url 'post_delete' post.pk %}" class="danger">{% include 'partials/icon.html' with name='trash' size=16 %} Delete post</a>
+        </div>
+      </details>
+      {% endif %}
+    </div>
+  </header>
+  {% if post.content %}<p class="post-text">{{ post.content|linkify }}</p>{% endif %}
+  {% if post.image %}<a class="post-media" href="{% url 'post_detail' post.pk %}"><img src="{{ post.image.url }}" alt="Photo shared by {{ post.author.username }}" loading="lazy"></a>{% endif %}
+  <footer class="post-actions">
+    <form class="like-form" method="post" action="{% url 'like_toggle' post.pk %}">
+      {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}#post-{{ post.pk }}">
+      <button type="submit" class="action-btn like-btn{% if post.liked %} is-liked{% endif %}" aria-pressed="{% if post.liked %}true{% else %}false{% endif %}" aria-label="Like">
+        {% include 'partials/icon.html' with name='heart' size=19 %}<span class="count" data-like-count>{{ post.like_count }}</span>
+      </button>
+    </form>
+    <a class="action-btn" href="{% url 'post_detail' post.pk %}#comments" aria-label="Comments">{% include 'partials/icon.html' with name='comment' size=19 %}<span class="count">{{ post.comment_count }}</span></a>
+    <button type="button" class="action-btn" data-copy-path="{% url 'post_detail' post.pk %}" aria-label="Copy link to post">{% include 'partials/icon.html' with name='share' size=18 %}<span class="count">Share</span></button>
+  </footer>
+</article>

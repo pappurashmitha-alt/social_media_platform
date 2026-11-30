@@ -1,0 +1,10 @@
+<form class="search" action="{% url 'explore' %}" method="get" role="search">
+  {% include 'partials/icon.html' with name='search' size=18 %}
+  <input type="search" name="q" placeholder="Search posts and people" aria-label="Search posts and people" value="{{ q|default:'' }}">
+</form>
+<section class="card rail-card">
+  <h2>People to follow</h2>
+  {% for u in suggested_users %}{% include 'partials/user_row.html' with size='sm' %}{% empty %}<p class="muted small">You're following everyone. Nice.</p>{% endfor %}
+  <a class="rail-link" href="{% url 'people' %}">See all people</a>
+</section>
+<p class="rail-foot">Orbit &copy; 2026. Built with Django.</p>

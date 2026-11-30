@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block body %}
+<div class="auth">
+  <section class="auth-art" aria-hidden="true">
+    <div class="orbits"><span class="ring r1"><i></i></span><span class="ring r2"><i></i></span><span class="ring r3"><i></i></span><span class="core"></span></div>
+    <div class="auth-copy">
+      <div class="brand brand-light">{% include 'partials/logo.html' %}<span>Orbit</span></div>
+      <h2>Keep your circle close.</h2>
+      <p>Share moments, follow people you care about and see what they're up to.</p>
+    </div>
+  </section>
+  <section class="auth-panel">
+    <div class="auth-box">
+      <a class="brand auth-brand" href="{% url 'login' %}">{% include 'partials/logo.html' %}<span>Orbit</span></a>
+      {% block auth_content %}{% endblock %}
+    </div>
+  </section>
+</div>
+{% endblock %}

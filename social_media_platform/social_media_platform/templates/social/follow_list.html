@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}{% if kind == 'followers' %}Followers{% else %}Following{% endif %} of @{{ profile_user.username }}{% endblock %}
+{% block content %}
+<div class="page-head row">
+  <a class="icon-btn" href="{% url 'profile' profile_user.username %}" aria-label="Back to profile">{% include 'partials/icon.html' with name='back' %}</a>
+  <div><h1>{{ profile_user.profile.display_name }}</h1><p class="handle">@{{ profile_user.username }}</p></div>
+</div>
+<nav class="tabs tabs-solo card" aria-label="Followers and following">
+  <a href="{% url 'followers' profile_user.username %}" class="{% if kind == 'followers' %}active{% endif %}">{{ followers_count }} Followers</a>
+  <a href="{% url 'following' profile_user.username %}" class="{% if kind == 'following' %}active{% endif %}">{{ following_count }} Following</a>
+</nav>
+<section class="card section-card">
+  {% for u in page_obj %}{% include 'partials/user_row.html' with show_bio=True %}{% empty %}
+  <div class="empty"><h2>{% if kind == 'followers' %}No followers yet{% else %}Not following anyone yet{% endif %}</h2><p>{% if kind == 'followers' %}When people follow this account, they'll show up here.{% else %}Accounts this person follows will show up here.{% endif %}</p></div>
+  {% endfor %}
+</section>
+{% include 'partials/pagination.html' %}
+{% endblock %}

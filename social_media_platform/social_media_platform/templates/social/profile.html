@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}{{ profile_user.profile.display_name }} (@{{ profile_user.username }}){% endblock %}
+{% block content %}
+{% with p=profile_user.profile %}
+<section class="card profile">
+  <div class="cover{% if not p.cover %} cover-{{ p.color_index }}{% endif %}">{% if p.cover %}<img src="{{ p.cover.url }}" alt="">{% endif %}</div>
+  <div class="profile-body">
+    <div class="profile-top">
+      <div class="profile-avatar">{% include 'partials/avatar.html' with u=profile_user size='xl' %}</div>
+      <div class="profile-actions">
+        {% if profile_user == request.user %}
+        <a class="btn btn-outline btn-sm" href="{% url 'edit_profile' %}">{% include 'partials/icon.html' with name='edit' size=16 %} Edit profile</a>
+        {% else %}
+        {% include 'partials/follow_button.html' with u=profile_user %}
+        {% endif %}
+      </div>
+    </div>
+    <h1 class="profile-name">{{ p.display_name }}</h1>
+    <p class="handle">@{{ profile_user.username }}</p>
+    {% if p.bio %}<p class="profile-bio">{{ p.bio }}</p>{% endif %}
+    <ul class="profile-meta">
+      {% if p.location %}<li>{% include 'partials/icon.html' with name='pin' size=16 %} {{ p.location }}</li>{% endif %}
+      {% if p.website %}<li>{% include 'partials/icon.html' with name='link' size=16 %} <a href="{{ p.website }}" target="_blank" rel="noopener noreferrer nofollow">{{ p.website|cut:'https://'|cut:'http://' }}</a></li>{% endif %}
+      <li>{% include 'partials/icon.html' with name='calendar' size=16 %} Joined {{ profile_user.date_joined|date:"F Y" }}</li>
+    </ul>
+    <dl class="stats">
+      <div><dt>Posts</dt><dd>{{ posts_count }}</dd></div>
+      <a href="{% url 'followers' profile_user.username %}"><dt>Followers</dt><dd data-followers-count>{{ followers_count }}</dd></a>
+      <a href="{% url 'following' profile_user.username %}"><dt>Following</dt><dd>{{ following_count }}</dd></a>
+    </dl>
+  </div>
+  <nav class="tabs" aria-label="Profile sections">
+    <a href="{% url 'profile' profile_user.username %}" class="{% if tab != 'photos' %}active{% endif %}">{% include 'partials/icon.html' with name='list' size=17 %} Posts</a>
+    <a href="{% url 'profile' profile_user.username %}?tab=photos" class="{% if tab == 'photos' %}active{% endif %}">{% include 'partials/icon.html' with name='grid' size=17 %} Photos</a>
+  </nav>
+</section>
+{% if tab == 'photos' %}
+  {% if page_obj %}
+  <div class="photo-grid">{% for post in page_obj %}<a href="{% url 'post_detail' post.pk %}"><img src="{{ post.image.url }}" alt="Photo post" loading="lazy"></a>{% endfor %}</div>
+  {% else %}<div class="empty card"><h2>No photos yet</h2><p>Photos {% if profile_user == request.user %}you share{% else %}shared by {{ p.display_name }}{% endif %} will appear here.</p></div>{% endif %}
+{% else %}
+  {% for post in page_obj %}{% include 'partials/post_card.html' %}{% empty %}
+  <div class="empty card"><h2>No posts yet</h2><p>{% if profile_user == request.user %}Share your first post with your followers.{% else %}{{ p.display_name }} hasn't posted anything yet.{% endif %}</p>{% if profile_user == request.user %}<a class="btn btn-primary" href="{% url 'post_create' %}">Create a post</a>{% endif %}</div>
+  {% endfor %}
+{% endif %}
+{% include 'partials/pagination.html' %}
+{% endwith %}
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'social/auth_base.html' %}
+{% block title %}Log in{% endblock %}
+{% block auth_content %}
+<h1>Welcome back</h1>
+<p class="muted">Log in to see what your people are sharing.</p>
+<form method="post" class="auth-form" novalidate>
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}">
+  {% for error in form.non_field_errors %}<p class="error banner">{{ error }}</p>{% endfor %}
+  {% for field in form %}{% include 'partials/field.html' %}{% endfor %}
+  <button type="submit" class="btn btn-primary btn-lg btn-block">Log in</button>
+</form>
+<div class="demo-box">
+  <p class="small muted">Sample accounts use the password <strong>Pass@1234</strong>. Click one to fill the form:</p>
+  <div class="demo-chips">
+    <button type="button" class="chip" data-demo-user="priya_reddy">priya_reddy</button>
+    <button type="button" class="chip" data-demo-user="aarav_sharma">aarav_sharma</button>
+    <button type="button" class="chip" data-demo-user="rohan_verma">rohan_verma</button>
+    <button type="button" class="chip" data-demo-user="ananya_iyer">ananya_iyer</button>
+    <button type="button" class="chip" data-demo-user="karthik_nair">karthik_nair</button>
+    <button type="button" class="chip" data-demo-user="sneha_patel">sneha_patel</button>
+  </div>
+</div>
+<p class="auth-switch">New to Orbit? <a href="{% url 'register' %}">Create an account</a></p>
+{% endblock %}

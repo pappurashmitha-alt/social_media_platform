@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Delete post{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Delete this post?</h1></div>
+{% include 'partials/post_card.html' %}
+<form class="card form-card" method="post">
+  {% csrf_token %}
+  <p>This permanently removes the post, its photo, its likes and its comments. You can't undo this.</p>
+  <div class="form-actions">
+    <span class="spacer"></span>
+    <a class="btn btn-ghost btn-sm" href="{% url 'post_detail' post.pk %}">Keep post</a>
+    <button type="submit" class="btn btn-danger btn-sm">Delete post</button>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Home</h1></div>
+{% include 'partials/composer.html' %}
+{% for post in page_obj %}{% include 'partials/post_card.html' %}{% empty %}
+<div class="empty card">
+  <h2>Your feed is quiet</h2>
+  <p>Posts from people you follow show up here. Follow a few accounts or write your first post.</p>
+  <a class="btn btn-primary" href="{% url 'people' %}">Find people to follow</a>
+</div>
+{% endfor %}
+{% include 'partials/pagination.html' %}
+{% endblock %}

@@ -1,0 +1,57 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Home{% endblock %} | Orbit</title>
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+{% block body %}
+{% with current=request.resolver_match.url_name %}
+<header class="topbar">
+  <a class="brand" href="{% url 'home' %}">{% include 'partials/logo.html' %}<span>Orbit</span></a>
+  <div class="topbar-actions">
+    <a class="icon-btn" href="{% url 'explore' %}" aria-label="Search">{% include 'partials/icon.html' with name='search' size=22 %}</a>
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="icon-btn" type="submit" aria-label="Log out" title="Log out">{% include 'partials/icon.html' with name='logout' size=22 %}</button></form>
+  </div>
+</header>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="{% url 'home' %}">{% include 'partials/logo.html' %}<span>Orbit</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="{% url 'home' %}" class="{% if current == 'home' %}active{% endif %}">{% include 'partials/icon.html' with name='home' %}<span>Home</span></a>
+      <a href="{% url 'explore' %}" class="{% if current == 'explore' %}active{% endif %}">{% include 'partials/icon.html' with name='compass' %}<span>Explore</span></a>
+      <a href="{% url 'people' %}" class="{% if current == 'people' %}active{% endif %}">{% include 'partials/icon.html' with name='users' %}<span>People</span></a>
+      <a href="{% url 'profile' request.user.username %}" class="{% if current == 'profile' and profile_user == request.user %}active{% endif %}">{% include 'partials/icon.html' with name='user' %}<span>Profile</span></a>
+      <a href="{% url 'edit_profile' %}" class="{% if current == 'edit_profile' %}active{% endif %}">{% include 'partials/icon.html' with name='settings' %}<span>Settings</span></a>
+    </nav>
+    <a class="btn btn-primary btn-block" href="{% url 'post_create' %}">{% include 'partials/icon.html' with name='plus' size=18 %} New post</a>
+    <div class="me">
+      <a class="me-link" href="{% url 'profile' request.user.username %}">
+        {% include 'partials/avatar.html' with u=request.user size='sm' %}
+        <span class="user-row-text"><strong>{{ request.user.profile.display_name }}</strong><span class="handle">@{{ request.user.username }}</span></span>
+      </a>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="icon-btn" type="submit" aria-label="Log out" title="Log out">{% include 'partials/icon.html' with name='logout' size=18 %}</button></form>
+    </div>
+  </aside>
+  <main class="main">{% block content %}{% endblock %}</main>
+  <aside class="rail">{% block rail %}{% include 'partials/rail.html' %}{% endblock %}</aside>
+</div>
+<nav class="tabbar" aria-label="Main">
+  <a href="{% url 'home' %}" class="{% if current == 'home' %}active{% endif %}" aria-label="Home">{% include 'partials/icon.html' with name='home' size=24 %}</a>
+  <a href="{% url 'explore' %}" class="{% if current == 'explore' %}active{% endif %}" aria-label="Explore">{% include 'partials/icon.html' with name='compass' size=24 %}</a>
+  <a href="{% url 'post_create' %}" class="tab-plus" aria-label="New post">{% include 'partials/icon.html' with name='plus' size=22 %}</a>
+  <a href="{% url 'people' %}" class="{% if current == 'people' %}active{% endif %}" aria-label="People">{% include 'partials/icon.html' with name='users' size=24 %}</a>
+  <a href="{% url 'profile' request.user.username %}" class="{% if current == 'profile' and profile_user == request.user %}active{% endif %}" aria-label="Profile">{% include 'partials/icon.html' with name='user' size=24 %}</a>
+</nav>
+{% endwith %}
+{% endblock %}
+{% include 'partials/messages.html' %}
+<script src="{% static 'js/app.js' %}" defer></script>
+</body>
+</html>

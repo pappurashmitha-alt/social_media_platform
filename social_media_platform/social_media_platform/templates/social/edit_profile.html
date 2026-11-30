@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Edit profile{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Edit profile</h1></div>
+<form method="post" enctype="multipart/form-data" class="settings">
+  {% csrf_token %}
+  {% for error in user_form.non_field_errors %}<p class="error banner">{{ error }}</p>{% endfor %}
+  {% for error in profile_form.non_field_errors %}<p class="error banner">{{ error }}</p>{% endfor %}
+  <section class="card profile">
+    <div class="cover cover-{{ profile_obj.color_index }} cover-edit" id="coverPreview"{% if profile_obj.cover %} style="background-image:url('{{ profile_obj.cover.url }}')"{% endif %}>
+      <label class="btn btn-sm btn-light" for="{{ profile_form.cover.id_for_label }}">{% include 'partials/icon.html' with name='image' size=16 %} Change cover</label>
+      {{ profile_form.cover }}
+    </div>
+    <div class="profile-body">
+      <div class="profile-top">
+        <div class="profile-avatar">
+          {% if profile_obj.avatar %}<span class="avatar avatar-xl" id="avatarPreview" style="background-image:url('{{ profile_obj.avatar.url }}')"></span>
+          {% else %}<span class="avatar avatar-xl av-{{ profile_obj.color_index }}" id="avatarPreview">{{ profile_obj.initials }}</span>{% endif %}
+        </div>
+        <div class="profile-actions"><label class="btn btn-outline btn-sm" for="{{ profile_form.avatar.id_for_label }}">Change photo</label>{{ profile_form.avatar }}</div>
+      </div>
+      {% for error in profile_form.avatar.errors %}<p class="error">{{ error }}</p>{% endfor %}
+      {% for error in profile_form.cover.errors %}<p class="error">{{ error }}</p>{% endfor %}
+      <div class="check-row">
+        {% if profile_obj.avatar %}<label class="check">{{ profile_form.remove_avatar }} {{ profile_form.remove_avatar.label }}</label>{% endif %}
+        {% if profile_obj.cover %}<label class="check">{{ profile_form.remove_cover }} {{ profile_form.remove_cover.label }}</label>{% endif %}
+      </div>
+    </div>
+  </section>
+
+  <section class="card form-card">
+    <h2 class="section-title">About you</h2>
+    <div class="grid-2">
+      {% with field=user_form.first_name %}{% include 'partials/field.html' %}{% endwith %}
+      {% with field=user_form.last_name %}{% include 'partials/field.html' %}{% endwith %}
+    </div>
+    {% with field=profile_form.bio %}{% include 'partials/field.html' %}{% endwith %}
+    <div class="grid-2">
+      {% with field=profile_form.location %}{% include 'partials/field.html' %}{% endwith %}
+      {% with field=profile_form.website %}{% include 'partials/field.html' %}{% endwith %}
+    </div>
+  </section>
+
+  <section class="card form-card">
+    <h2 class="section-title">Account</h2>
+    {% with field=user_form.email %}{% include 'partials/field.html' %}{% endwith %}
+    <p class="help">Your username is <strong>@{{ request.user.username }}</strong>. Usernames can't be changed.</p>
+  </section>
+
+  <div class="form-actions">
+    <span class="spacer"></span>
+    <a class="btn btn-ghost" href="{% url 'profile' request.user.username %}">Cancel</a>
+    <button type="submit" class="btn btn-primary">Save changes</button>
+  </div>
+</form>
+{% endblock %}

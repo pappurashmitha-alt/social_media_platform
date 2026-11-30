@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Explore{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{% if q %}Results for “{{ q }}”{% else %}Explore{% endif %}</h1>{% if not q %}<p class="muted">The latest posts from everyone on Orbit.</p>{% endif %}</div>
+{% if q and matched_people %}
+<section class="card section-card">
+  <h2 class="section-title">People</h2>
+  {% for u in matched_people %}{% include 'partials/user_row.html' with show_bio=True %}{% endfor %}
+</section>
+{% endif %}
+{% for post in page_obj %}{% include 'partials/post_card.html' %}{% empty %}
+<div class="empty card"><h2>No posts found</h2><p>{% if q %}Try a different word or a shorter search.{% else %}Nothing has been posted yet.{% endif %}</p></div>
+{% endfor %}
+{% include 'partials/pagination.html' %}
+{% endblock %}

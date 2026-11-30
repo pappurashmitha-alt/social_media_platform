@@ -1,0 +1,17 @@
+<form class="composer card" method="post" action="{% url 'post_create' %}" enctype="multipart/form-data" data-composer>
+  {% csrf_token %}
+  {% include 'partials/avatar.html' with u=request.user size='md' %}
+  <div class="composer-body">
+    <textarea name="content" rows="2" maxlength="500" placeholder="What's happening, {{ request.user.first_name|default:request.user.username }}?" aria-label="Write a post" data-autosize></textarea>
+    <div class="preview" data-preview hidden>
+      <img alt="Selected photo preview">
+      <button type="button" class="preview-x" data-remove-preview aria-label="Remove photo">{% include 'partials/icon.html' with name='x' size=16 %}</button>
+    </div>
+    <div class="composer-bar">
+      <label class="btn btn-ghost btn-sm" for="composer-image">{% include 'partials/icon.html' with name='image' size=18 %} Photo</label>
+      <input type="file" id="composer-image" name="image" accept="image/*" class="sr-only" data-image-input>
+      <span class="counter" data-counter></span>
+      <button type="submit" class="btn btn-primary btn-sm" data-submit>Post</button>
+    </div>
+  </div>
+</form>

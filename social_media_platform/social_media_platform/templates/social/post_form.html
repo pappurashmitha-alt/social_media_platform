@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}{% if post %}Edit post{% else %}New post{% endif %}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{% if post %}Edit post{% else %}Create a post{% endif %}</h1></div>
+<form class="card form-card" method="post" enctype="multipart/form-data" data-composer>
+  {% csrf_token %}
+  {% for error in form.non_field_errors %}<p class="error banner">{{ error }}</p>{% endfor %}
+  <div class="field{% if form.content.errors %} has-error{% endif %}">
+    {{ form.content }}
+    <div class="field-foot"><span class="counter" data-counter></span></div>
+    {% for error in form.content.errors %}<p class="error">{{ error }}</p>{% endfor %}
+  </div>
+  {% if post and post.image %}
+  <div class="current-image">
+    <img src="{{ post.image.url }}" alt="Current photo">
+    <label class="check">{{ form.remove_image }} Remove this photo</label>
+  </div>
+  {% endif %}
+  <div class="preview" data-preview hidden>
+    <img alt="Selected photo preview">
+    <button type="button" class="preview-x" data-remove-preview aria-label="Remove photo">{% include 'partials/icon.html' with name='x' size=16 %}</button>
+  </div>
+  {% for error in form.image.errors %}<p class="error">{{ error }}</p>{% endfor %}
+  <div class="form-actions">
+    <label class="btn btn-outline btn-sm" for="{{ form.image.id_for_label }}">{% include 'partials/icon.html' with name='image' size=18 %} {% if post and post.image %}Replace photo{% else %}Add photo{% endif %}</label>
+    {{ form.image }}
+    <span class="spacer"></span>
+    <a class="btn btn-ghost btn-sm" href="{% if post %}{% url 'post_detail' post.pk %}{% else %}{% url 'home' %}{% endif %}">Cancel</a>
+    <button type="submit" class="btn btn-primary btn-sm" data-submit>{% if post %}Save changes{% else %}Post{% endif %}</button>
+  </div>
+</form>
+{% endblock %}

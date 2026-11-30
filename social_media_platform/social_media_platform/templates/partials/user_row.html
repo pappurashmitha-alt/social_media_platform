@@ -1,0 +1,11 @@
+<div class="user-row">
+  <a class="user-row-main" href="{% url 'profile' u.username %}">
+    {% include 'partials/avatar.html' with u=u size=size|default:'md' %}
+    <span class="user-row-text">
+      <strong>{{ u.profile.display_name }}</strong>
+      <span class="handle">@{{ u.username }}</span>
+      {% if show_bio and u.profile.bio %}<span class="bio-line">{{ u.profile.bio }}</span>{% endif %}
+    </span>
+  </a>
+  {% include 'partials/follow_button.html' %}
+</div>
